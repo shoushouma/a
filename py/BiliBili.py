@@ -1,12 +1,5 @@
 # -*- coding: utf-8 -*-
-# B影视 Spider v3.1.0：新增「智能修复」画质线（qn=100，只需大会员 cookie，无需 access_key）
-#   画质编号：16=360P 32=480P 64=720P 74=720P60 80=1080P 100=智能修复(大会员)
-#             112=1080P+ 116=1080P60 120=4K 125=HDR 126=杜比视界 127=8K
-#   智能修复(qn=100) 的关键：fnval 必须带 8192 位（4048|8192=12240），否则服务端不下发 id=100
-#     番剧：/pgc/player/web/playurl?ep_id=&cid=&qn=100&fnver=0&fnval=12240&fourk=1
-#           → 返回 id=100 轨道（cvid=ai1，如 209572854_ai1-1-100165.m4s 1440x1080）
-#     普通投稿接口 /x/player/playurl 对 fnval=12240 直接 -400，所以番剧必须走 pgc 接口
-#   cookie 要原样发送（SESSDATA 的 %2C 不能 unquote），否则取流画质被压到 480P
+
 import copy
 import html
 import json
@@ -31,7 +24,7 @@ PLAYER_UA = ("Mozilla/5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 "
              "(KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36")
 
 _DEFAULT_COOKIE = (
-    "SESSDATA=12073961%2C1812205605%2Caae17%2Ac1CjBNoOE9UHsiWA3LBTC9p3vQn2bovLliL7YQZczjnoIBjGtHI7tkkc3bL26eeuiRcqESVi1MeU1DNFRxT1BlMXNYUW5mMTdIeFZpTUtZMVdfUHJSWjlST2s2TTRkdEpSN0ZZeEpVaDVocmwtSnpsREJRS0s4X0NDekhWVTVNNmw1TDBzdk43S1lBIIEC;"
+    "SESSDATA=47bf728e%2C1813207610%2C64dfd%2Ac2CjCjY9HwiWpp_TPFf-GpaaXQKJsmdFBc0v4g8M9vIdArcvVucJooTsFq-EePgAJiPwQSVnFJelJqOXN5SmU4TEZhREw4VlpFQlRvQmZwOGU4X2xEWGJ4YXE2aHNiaExUTExlUTF5czZ5Mm5rdWRwVTZiczNQa3pnWVdpdjZqTkFwMDlLNENVa3FnIIEC;"
 )
 
 
